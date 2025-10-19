@@ -9,17 +9,13 @@ void main() {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
+  // This widget will act as the root and entrypoint of MyApp.
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('thanks nigga'),
-        ),
-        body: const Center(
-          child: Text('This is stupid'),
-        ),
-      ),
+      debugShowCheckedModeBanner: false,
+      home: const SplashScreen(),
     );
   }
 }
