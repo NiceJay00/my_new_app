@@ -25,14 +25,14 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget> {
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
         key: scaffoldKey,
-        backgroundColor: theme.colorScheme.background,
+        backgroundColor: theme.colorScheme.surface,
         body: Stack(
           alignment: Alignment.bottomCenter,
           children: [
             // Background image
             Positioned.fill(
               child: Image.asset(
-                'assets/images/SplashScreen_Background_(Compressed).jpg',
+                'assets/images/splash_screen.jpg',
                 fit: BoxFit.cover,
               ),
             ),
@@ -96,20 +96,13 @@ class _SplashScreenWidgetState extends State<SplashScreenWidget> {
                         elevation: 0,
                       ),
                       onPressed: () {
-                        Navigator.pushNamed(context, '/signUp');
+                        Navigator.pushNamed(context, '/signin_screen.dart');
                       },
                       child: Text(
                         "Let's Get Started",
                         style: GoogleFonts.interTight(
                           fontWeight: FontWeight.w600,
                           color: Colors.white,
-                          shadows: [
-                            Shadow(
-                              color: secondaryTextColor,
-                              offset: const Offset(2, 2),
-                              blurRadius: 2,
-                            ),
-                          ],
                         ),
                       ),
                     ),
