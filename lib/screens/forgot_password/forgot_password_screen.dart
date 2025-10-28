@@ -60,7 +60,19 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
                   SendLinkButton(
                     onPressed: () {
                       if (_formKey.currentState!.validate()) {
-                        Navigator.of(context).pop();
+                        showDialog<void>(
+                          context: context,
+                          builder: (ctx) => AlertDialog(
+                            title: const Text('Link sent successfully'),
+                            content: const Text('Check your email inbox.'),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.of(ctx).pop(),
+                                child: const Text('OK'),
+                              ),
+                            ],
+                          ),
+                        );
                       }
                     },
                   ),

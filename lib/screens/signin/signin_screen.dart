@@ -61,13 +61,16 @@ class _SigninWidgetState extends State<SigninWidget>
     final colors = SignInColors();
 
     return Scaffold(
+      // Keep the sign-in form anchored to the bottom and avoid the scaffold
+      // resizing when the keyboard appears. This prevents the form from
+      // shifting upward when the user focuses a text field.
+      resizeToAvoidBottomInset: false,
       backgroundColor: theme.colorScheme.surface,
       body: GestureDetector(
         onTap: () => FocusScope.of(context).unfocus(),
         child: Stack(
           children: [
             SignInBackground(size: size),
-            const SignInHeader(),
             Align(
               alignment: Alignment.bottomCenter,
               child: SlideTransition(
@@ -95,6 +98,10 @@ class _SigninWidgetState extends State<SigninWidget>
                   ),
                 ),
               ),
+            ),
+            Align(
+              alignment: Alignment.topCenter,
+              child: const SignInHeader(),
             ),
           ],
         ),

@@ -7,13 +7,13 @@ class SignInBackground extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: size.height * 0.55,
+    // Expand to fill the parent container instead of using a fixed height.
+    return SizedBox.expand(
       child: Image.asset(
-        'assets/images/signin_screen.jpg',
+        'assets/images/signin_background.jpg',
         fit: BoxFit.cover,
       ),
     );
   }
 }
+
