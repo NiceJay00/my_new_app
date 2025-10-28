@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:my_new_app/navigation/app_routes.dart';
 import 'signin_theme.dart';
-import 'widgets/signin_background.dart';
+import 'package:my_new_app/components/backgrounds/particles_network_background.dart';
 import 'widgets/signin_header.dart';
 import 'widgets/signin_form.dart';
 

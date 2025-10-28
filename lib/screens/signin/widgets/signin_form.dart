@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:my_new_app/widgets/inputs/email_field.dart';
-import 'package:my_new_app/widgets/inputs/password_input_field.dart';
-import 'package:my_new_app/widgets/buttons/primary_button.dart';
+import 'package:my_new_app/components/inputs/email_field.dart';
+import 'package:my_new_app/components/inputs/password_input_field.dart';
+import 'package:my_new_app/components/buttons/primary_button.dart';
 import '../signin_theme.dart';
 import 'signin_social_row.dart';
 import 'signin_footer.dart';

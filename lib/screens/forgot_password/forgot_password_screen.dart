@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'widgets/back_button_desktop.dart';
 import 'widgets/forgot_password_title.dart';
 import 'widgets/forgot_password_description.dart';
-import 'package:my_new_app/widgets/inputs/email_field.dart';
+import 'package:my_new_app/components/inputs/email_field.dart';
+
 import 'widgets/send_link_button.dart';
 import 'forgot_password_utils.dart';
+import 'package:my_new_app/components/backgrounds/particles_network_background.dart';
 
 class ForgotPasswordWidget extends StatefulWidget {
   const ForgotPasswordWidget({super.key});
@@ -40,47 +42,55 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: Container(
-          constraints: const BoxConstraints(maxWidth: 570),
-          child: SingleChildScrollView(
-            child: Form(
-              key: _formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (isDesktop(context)) const BackButtonDesktop(),
-                  const ForgotPasswordTitle(),
-                  const ForgotPasswordDescription(),
-                    EmailField(
-                      controller: _emailController,
-                      focusNode: _emailFocusNode,
-                    ),
-                  SendLinkButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        showDialog<void>(
-                          context: context,
-                          builder: (ctx) => AlertDialog(
-                            title: const Text('Link sent successfully'),
-                            content: const Text('Check your email inbox.'),
-                            actions: [
-                              TextButton(
-                                onPressed: () => Navigator.of(ctx).pop(),
-                                child: const Text('OK'),
+      body: Stack(
+        children: [
+          // Animated particles background
+          Positioned.fill(
+            child: SignInBackground(size: MediaQuery.of(context).size),
+          ),
+          Align(
+            alignment: Alignment.topCenter,
+            child: Container(
+              constraints: const BoxConstraints(maxWidth: 570),
+              child: SingleChildScrollView(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (isDesktop(context)) const BackButtonDesktop(),
+                      const ForgotPasswordTitle(),
+                      const ForgotPasswordDescription(),
+                      EmailField(
+                        controller: _emailController,
+                        focusNode: _emailFocusNode,
+                      ),
+                      SendLinkButton(
+                        onPressed: () {
+                          if (_formKey.currentState!.validate()) {
+                            showDialog<void>(
+                              context: context,
+                              builder: (ctx) => AlertDialog(
+                                title: const Text('Link sent successfully'),
+                                content: const Text('Check your email inbox.'),
+                                actions: [
+                                  TextButton(
+                                    onPressed: () => Navigator.of(ctx).pop(),
+                                    child: const Text('OK'),
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        );
-                      }
-                    },
+                            );
+                          }
+                        },
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:my_new_app/widgets/inputs/email_field.dart';
-import 'package:my_new_app/widgets/inputs/password_input_field.dart';
+import 'package:my_new_app/components/inputs/email_field.dart';
+import 'package:my_new_app/components/inputs/password_input_field.dart';
 import '../controllers/sign_up_controller.dart';
 import 'sign_up_button.dart';
 import 'sign_in_link.dart';
@@ -27,8 +27,13 @@ class _SignUpFormState extends State<SignUpForm> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.all(24),
+    return Container(
+      margin: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        color: Colors.black87,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      padding: const EdgeInsets.fromLTRB(32, 72, 32, 24),
       child: Form(
         key: controller.formKey,
         child: Column(
@@ -39,7 +44,7 @@ class _SignUpFormState extends State<SignUpForm> {
               style: GoogleFonts.interTight(
                 fontSize: 32,
                 fontWeight: FontWeight.w600,
-                color: theme.colorScheme.onSurface,
+                color: Colors.white,
               ),
             ),
             Padding(
@@ -48,7 +53,7 @@ class _SignUpFormState extends State<SignUpForm> {
                 'Let us get started by filling out the form below.',
                 style: GoogleFonts.inter(
                   fontSize: 14,
-                  color: theme.colorScheme.onSurfaceVariant,
+                  color: Colors.white70,
                 ),
               ),
             ),
@@ -80,6 +85,7 @@ class _SignUpFormState extends State<SignUpForm> {
 
             // Confirm password
             PasswordInputField(
+              label: 'Confirm Password',
               controller: controller.confirmPasswordController,
               focusNode: controller.confirmPasswordFocus,
               obscure: !_confirmVisible,
@@ -96,9 +102,9 @@ class _SignUpFormState extends State<SignUpForm> {
               ),
             ),
 
-            const SizedBox(height: 16),
+            const SizedBox(height: 26),
             SignUpButton(formKey: controller.formKey),
-            const SizedBox(height: 24),
+            const SizedBox(height: 34),
             const SignInLink(),
           ],
         ),

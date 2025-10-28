@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'widgets/sign_up_header.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'widgets/sign_up_form.dart';
 import 'widgets/desktop_side_panel.dart';
+import 'package:my_new_app/components/backgrounds/particles_network_background.dart';
 
 class SignUpWidget extends StatelessWidget {
   const SignUpWidget({super.key});
@@ -23,6 +24,15 @@ class SignUpWidget extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
+          title: Text(
+            'Sign Up',
+            style: GoogleFonts.interTight(
+              fontSize: 36,
+              fontWeight: FontWeight.w600,
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          centerTitle: false,
           leading: Padding(
             padding: const EdgeInsetsDirectional.only(start: 12),
             child: IconButton(
@@ -35,29 +45,32 @@ class SignUpWidget extends StatelessWidget {
             ),
           ),
         ),
-        body: SafeArea(
-          child: Row(
-            children: [
-              // Left main section
-              Expanded(
-                flex: 6,
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: const [
-                      SignUpHeader(),
-                      SignUpForm(),
-                    ],
+        body: Stack(
+          children: [
+            // Animated particles background
+            Positioned.fill(
+              child: SignInBackground(size: MediaQuery.of(context).size),
+            ),
+            SafeArea(
+              child: Row(
+                children: [
+                  // Left main section
+                  Expanded(
+                    flex: 6,
+                    child: SingleChildScrollView(
+                      child: const SignUpForm(),
+                    ),
                   ),
-                ),
+                  // Desktop gradient panel
+                  if (_isDesktop(context))
+                    const Expanded(
+                      flex: 8,
+                      child: DesktopSidePanel(),
+                    ),
+                ],
               ),
-              // Desktop gradient panel
-              if (_isDesktop(context))
-                const Expanded(
-                  flex: 8,
-                  child: DesktopSidePanel(),
-                ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

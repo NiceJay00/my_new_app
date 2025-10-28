@@ -1,2 +1,2 @@
 // Forward to the shared EmailInputField to keep a single implementation.
-export 'package:my_new_app/widgets/inputs/email_input_field.dart';
+export 'package:my_new_app/components/inputs/email_input_field.dart';
