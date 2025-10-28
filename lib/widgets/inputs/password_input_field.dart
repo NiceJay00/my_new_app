@@ -48,7 +48,7 @@ class PasswordInputField extends StatelessWidget {
           ),
           filled: true,
           // avoid deprecated withOpacity usage
-          fillColor: theme.colorScheme.surfaceContainerHighest.withAlpha(77),
+          fillColor: Color(0xFFEEEEEE),
           contentPadding: const EdgeInsets.fromLTRB(24, 24, 20, 24),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),

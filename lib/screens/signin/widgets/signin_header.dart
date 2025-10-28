@@ -11,7 +11,7 @@ class SignInHeader extends StatelessWidget {
     final double maxWidth = MediaQuery.of(context).size.width * 0.86;
     return Container(
       // No top margin so the header is flush with the top of the stack/parent.
-      margin: EdgeInsets.zero,
+      margin: EdgeInsets.only(top: 60),
       alignment: Alignment.topCenter,
       // Material with elevation lets the header cast a shadow above the form.
       child: Material(
