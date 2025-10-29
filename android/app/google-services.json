@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "126631172761-tqjc53v218t68baq4bs22mvf6319eb6i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.my_new_app",
+            "certificate_hash": "3a832327f563d017b6298bf69289dd70719addf1"
+          }
+        },
+        {
           "client_id": "126631172761-jeq8cjkkb9sp0kr60nlrmtaua9c9nq10.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -31,10 +39,10 @@
               "client_type": 3
             },
             {
-              "client_id": "126631172761-q1if49g8rvjeb6aefbqb1hmqnh936ha6.apps.googleusercontent.com",
+              "client_id": "126631172761-aqp5dd2u2hl6fug5d1g1iko2scs7af0s.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.colab"
+                "bundle_id": "com.example.myNewApp"
               }
             }
           ]

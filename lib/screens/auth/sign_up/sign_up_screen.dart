@@ -3,6 +3,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'widgets/sign_up_form.dart';
 import 'widgets/desktop_side_panel.dart';
 import 'package:my_new_app/components/backgrounds/particles_network_background.dart';
+import 'package:provider/provider.dart';
+import 'controllers/sign_up_controller.dart';
+
+
 
 class SignUpWidget extends StatelessWidget {
   const SignUpWidget({super.key});
@@ -62,7 +66,10 @@ class SignUpWidget extends StatelessWidget {
                   Expanded(
                     flex: 6,
                     child: SingleChildScrollView(
-                      child: const SignUpForm(),
+                      child: ChangeNotifierProvider(
+                          create: (_) => SignUpController(),
+                          child: const SignUpForm(),
+                        ),
                     ),
                   ),
                   // Desktop gradient panel

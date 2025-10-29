@@ -5,4 +5,5 @@ class AppRoutes {
   static const String signIn = '/signin';
   static const String signUp = '/signup';
   static const String forgotPassword = '/forgot-password';
+  static const String home = '/home';
 }

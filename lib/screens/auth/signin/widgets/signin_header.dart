@@ -15,7 +15,7 @@ class SignInHeader extends StatelessWidget {
       alignment: Alignment.topCenter,
       // Material with elevation lets the header cast a shadow above the form.
       child: Material(
-        color: Colors.transparent,
+        color: const Color.fromARGB(0, 20, 20, 20),
         elevation: 8,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         child: ClipRRect(
@@ -24,7 +24,7 @@ class SignInHeader extends StatelessWidget {
             filter: ImageFilter.blur(sigmaX: 4, sigmaY: 4),
             child: Container(
               // Slight opacity for a glass-like look while still allowing shadow.
-              color: Colors.black.withOpacity(0.7),
+              color: const Color.fromARGB(255, 49, 49, 49),
               height: 90,
               width: maxWidth,
               // Small internal padding so text isn't flush against the top edge.

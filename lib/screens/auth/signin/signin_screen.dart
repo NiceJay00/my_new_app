@@ -4,6 +4,7 @@ import 'signin_theme.dart';
 import 'package:my_new_app/components/backgrounds/particles_network_background.dart';
 import 'widgets/signin_header.dart';
 import 'widgets/signin_form.dart';
+import 'package:my_new_app/services/auth_service.dart';
 
 class SigninWidget extends StatefulWidget {
   const SigninWidget({super.key});
@@ -23,11 +24,13 @@ class _SigninWidgetState extends State<SigninWidget>
 
   bool _passwordVisible = false;
   bool _rememberMe = true;
+  bool _isLoading = false;
+
+  final AuthService _authService = AuthService();
 
   @override
   void initState() {
     super.initState();
-
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 600),
@@ -54,6 +57,43 @@ class _SigninWidgetState extends State<SigninWidget>
     super.dispose();
   }
 
+Future<void> _handleSignIn() async {
+  setState(() => _isLoading = true);
+  try {
+    final auth = AuthService();
+    final user = await auth.signIn(
+      _emailController.text.trim(),
+      _passwordController.text.trim(),
+    );
+
+    if (user != null) {
+      // Navigate to your main screen
+      Navigator.pushReplacementNamed(context, AppRoutes.home);
+    }
+  } catch (e) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(e.toString()),
+        backgroundColor: Colors.redAccent,
+      ),
+    );
+  } finally {
+    setState(() => _isLoading = false);
+  }
+}
+
+
+  void _showSnackBar(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: Colors.red.shade700,
+        duration: const Duration(seconds: 3),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -61,9 +101,6 @@ class _SigninWidgetState extends State<SigninWidget>
     final colors = SignInColors();
 
     return Scaffold(
-      // Keep the sign-in form anchored to the bottom and avoid the scaffold
-      // resizing when the keyboard appears. This prevents the form from
-      // shifting upward when the user focuses a text field.
       resizeToAvoidBottomInset: false,
       backgroundColor: theme.colorScheme.surface,
       body: GestureDetector(
@@ -92,8 +129,8 @@ class _SigninWidgetState extends State<SigninWidget>
                       Navigator.pushNamed(context, AppRoutes.forgotPassword);
                     },
                     onSignInPressed: () {
-                      debugPrint('Sign In pressed');
-                    },
+                        if (!_isLoading) _handleSignIn();
+                        },
                     colors: colors,
                   ),
                 ),
@@ -103,6 +140,13 @@ class _SigninWidgetState extends State<SigninWidget>
               alignment: Alignment.topCenter,
               child: const SignInHeader(),
             ),
+            if (_isLoading)
+              Container(
+                color: Colors.black54,
+                child: const Center(
+                  child: CircularProgressIndicator(color: Colors.white),
+                ),
+              ),
           ],
         ),
       ),

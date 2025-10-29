@@ -79,23 +79,8 @@ class _ForgotPasswordWidgetState extends State<ForgotPasswordWidget> {
                         focusNode: _emailFocusNode,
                       ),
                       SendLinkButton(
-                        onPressed: () {
-                          if (_formKey.currentState!.validate()) {
-                            showDialog<void>(
-                              context: context,
-                              builder: (ctx) => AlertDialog(
-                                title: const Text('Link sent successfully'),
-                                content: const Text('Check your email inbox.'),
-                                actions: [
-                                  TextButton(
-                                    onPressed: () => Navigator.of(ctx).pop(),
-                                    child: const Text('OK'),
-                                  ),
-                                ],
-                              ),
-                            );
-                          }
-                        },
+                        emailController: _emailController,
+                        formKey: _formKey,
                       ),
                     ],
                   ),
