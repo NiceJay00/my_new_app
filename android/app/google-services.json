@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "126631172761",
+    "project_id": "colab-b8edd",
+    "storage_bucket": "colab-b8edd.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:126631172761:android:8a5cb2149ef9e63cfcb608",
+        "android_client_info": {
+          "package_name": "com.example.my_new_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "126631172761-jeq8cjkkb9sp0kr60nlrmtaua9c9nq10.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCrGOARdBPX8cZu8Z-Wizk3eEslVHlij1M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "126631172761-jeq8cjkkb9sp0kr60nlrmtaua9c9nq10.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "126631172761-q1if49g8rvjeb6aefbqb1hmqnh936ha6.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mycompany.colab"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

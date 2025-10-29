@@ -2,13 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 // Import all your screen files
-import 'screens/splash/splash_screen.dart';
-import 'screens/signin/signin_screen.dart';
-import 'screens/sign_up/sign_up_screen.dart';
-import 'screens/forgot_password/forgot_password_screen.dart';
+import 'screens/auth/splash/splash_screen.dart';
+import 'screens/auth/signin/signin_screen.dart';
+import 'screens/auth/sign_up/sign_up_screen.dart';
+import 'screens/auth/forgot_password/forgot_password_screen.dart';
 import 'navigation/app_routes.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  // ...
+  WidgetsFlutterBinding.ensureInitialized();
+await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+);
   runApp(const MyApp());
 }
 
