@@ -60,27 +60,27 @@ class _SigninWidgetState extends State<SigninWidget>
 Future<void> _handleSignIn() async {
   setState(() => _isLoading = true);
   try {
-    final auth = AuthService();
-    final user = await auth.signIn(
+    final user = await _authService.signIn(
       _emailController.text.trim(),
       _passwordController.text.trim(),
     );
 
     if (user != null) {
-      // Navigate to your main screen
       Navigator.pushReplacementNamed(context, AppRoutes.home);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Sign in failed. Please try again.')),
+      );
     }
   } catch (e) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(e.toString()),
-        backgroundColor: Colors.redAccent,
-      ),
+      SnackBar(content: Text(e.toString())),
     );
   } finally {
     setState(() => _isLoading = false);
   }
 }
+
 
 
   void _showSnackBar(String message) {

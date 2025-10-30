@@ -1,22 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../controllers/sign_up_controller.dart';
 import 'package:provider/provider.dart';
+import '../controllers/sign_up_controller.dart';
 
 class SignUpButton extends StatelessWidget {
-  final GlobalKey<FormState> formKey;
-
-  const SignUpButton({
-    super.key,
-    required this.formKey,
-  });
+  const SignUpButton({super.key});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-
-    // Access the controller provided higher in the widget tree
-    final controller = Provider.of<SignUpController>(context);
+    final controller = context.watch<SignUpController>();
 
     return SizedBox(
       width: double.infinity,
@@ -24,10 +17,8 @@ class SignUpButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: controller.isLoading
             ? null
-            : () {
-                if (formKey.currentState!.validate()) {
-                  controller.registerUser(context);
-                }
+            : () async {
+                await controller.registerUser(context);
               },
         style: ElevatedButton.styleFrom(
           backgroundColor: theme.colorScheme.primaryContainer,
@@ -38,12 +29,14 @@ class SignUpButton extends StatelessWidget {
           elevation: 0,
         ),
         child: controller.isLoading
-            ? const SizedBox(
-                width: 24,
-                height: 24,
+            ? SizedBox(
+                height: 20,
+                width: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2.5,
-                  valueColor: AlwaysStoppedAnimation<Color>(Colors.black),
+                  valueColor: AlwaysStoppedAnimation<Color>(
+                    theme.colorScheme.onPrimaryContainer,
+                  ),
                 ),
               )
             : Text(

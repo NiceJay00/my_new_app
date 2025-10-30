@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+import '../controllers/sign_up_controller.dart';
 import 'package:my_new_app/components/inputs/email_field.dart';
 import 'package:my_new_app/components/inputs/password_input_field.dart';
-import '../controllers/sign_up_controller.dart';
-import 'sign_up_button.dart';
-import 'sign_in_link.dart';
 
 class SignUpForm extends StatefulWidget {
   const SignUpForm({super.key});
@@ -14,19 +13,14 @@ class SignUpForm extends StatefulWidget {
 }
 
 class _SignUpFormState extends State<SignUpForm> {
-  final controller = SignUpController();
   bool _passwordVisible = false;
   bool _confirmVisible = false;
 
   @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
+    final controller = context.watch<SignUpController>();
     final theme = Theme.of(context);
+
     return Container(
       margin: const EdgeInsets.all(24),
       decoration: BoxDecoration(
@@ -50,7 +44,7 @@ class _SignUpFormState extends State<SignUpForm> {
             Padding(
               padding: const EdgeInsetsDirectional.only(top: 12, bottom: 24),
               child: Text(
-                'Let us get started by filling out the form below.',
+                'Let’s get started by filling out the form below.',
                 style: GoogleFonts.inter(
                   fontSize: 14,
                   color: Colors.white70,
@@ -103,15 +97,48 @@ class _SignUpFormState extends State<SignUpForm> {
             ),
 
             const SizedBox(height: 26),
-            SignUpButton(formKey: controller.formKey),
+
+            // 🔄 Sign up button with spinner
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton(
+                onPressed: controller.isLoading
+                    ? null
+                    : () async => await controller.registerUser(context),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: theme.colorScheme.primaryContainer,
+                  foregroundColor: theme.colorScheme.onPrimaryContainer,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  elevation: 0,
+                ),
+                child: controller.isLoading
+                    ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.5,
+                          valueColor:
+                              AlwaysStoppedAnimation<Color>(Colors.black),
+                        ),
+                      )
+                    : Text(
+                        'Create Account',
+                        style: GoogleFonts.interTight(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
+              ),
+            ),
+
             const SizedBox(height: 34),
-            const SignInLink(),
           ],
         ),
       ),
     );
   }
-
-  // Text field implementation replaced by shared components in widgets/inputs
-  
 }

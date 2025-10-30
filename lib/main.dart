@@ -9,6 +9,8 @@ import 'screens/auth/forgot_password/forgot_password_screen.dart';
 import 'navigation/app_routes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
+import 'package:my_new_app/screens/home/home_page.dart';
+
 
 void main() async {
   // ...
@@ -50,6 +52,7 @@ class MyApp extends StatelessWidget {
   routeSignIn: (context) => const SigninWidget(),
   routeSignUp: (context) => const SignUpWidget(),
   routeForgotPassword: (context) => const ForgotPasswordWidget(),
+  AppRoutes.home: (context) => const HomePage(),
       },
 
       // Optional: handle undefined routes

@@ -1,4 +1,5 @@
 import 'package:firebase_auth/firebase_auth.dart';
+import 'dart:developer' as developer;
 
 class AuthService {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -8,10 +9,15 @@ class AuthService {
   /// ===============================
   Future<User?> signUp(String email, String password) async {
     try {
+      developer.log('🔥 [AuthService] signUp() called');
+      developer.log('    Email sent to Firebase: "$email"');
+      developer.log('    Password sent to Firebase: "$password" (length: ${password.length})');
+
       final credential = await _auth.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
+      developer.log('✅ [AuthService] Sign-up successful for ${credential.user?.email}');
       return credential.user;
     } on FirebaseAuthException catch (e) {
       String message = 'An error occurred';
@@ -22,8 +28,10 @@ class AuthService {
       } else if (e.code == 'weak-password') {
         message = 'Password should be at least 6 characters.';
       }
+      developer.log('❌ [AuthService] Sign-up error: $message');
       throw Exception(message);
     } catch (e) {
+      developer.log('❌ [AuthService] Unknown sign-up error: $e');
       throw Exception('Something went wrong. Please try again.');
     }
   }
@@ -33,10 +41,15 @@ class AuthService {
   /// ===============================
   Future<User?> signIn(String email, String password) async {
     try {
+      developer.log('🔥 [AuthService] signIn() called');
+      developer.log('    Email: "$email" | Password length: ${password.length}');
+
       final credential = await _auth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
+
+      developer.log('✅ [AuthService] Sign-in successful: ${credential.user?.email}');
       return credential.user;
     } on FirebaseAuthException catch (e) {
       String message = 'An error occurred';
@@ -46,8 +59,14 @@ class AuthService {
         message = 'Incorrect password.';
       } else if (e.code == 'invalid-email') {
         message = 'Invalid email address.';
+      } else if (e.code == 'invalid-credential') {
+        message = 'Invalid email or password combination.';
       }
+      developer.log('❌ [AuthService] Sign-in error: $message');
       throw Exception(message);
+    } catch (e) {
+      developer.log('❌ [AuthService] Unknown sign-in error: $e');
+      throw Exception('Something went wrong. Please try again.');
     }
   }
 
@@ -57,14 +76,16 @@ class AuthService {
   Future<void> sendPasswordResetEmail(String email) async {
     try {
       await _auth.sendPasswordResetEmail(email: email);
+      developer.log('📧 Password reset email sent to $email');
     } on FirebaseAuthException catch (e) {
+      String message = 'Something went wrong.';
       if (e.code == 'user-not-found') {
-        throw Exception('No user found with that email.');
+        message = 'No user found with that email.';
       } else if (e.code == 'invalid-email') {
-        throw Exception('Invalid email address.');
-      } else {
-        throw Exception('Something went wrong. Please try again.');
+        message = 'Invalid email address.';
       }
+      developer.log('❌ [AuthService] Password reset error: $message');
+      throw Exception(message);
     }
   }
 
@@ -73,6 +94,7 @@ class AuthService {
   /// ===============================
   Future<void> signOut() async {
     await _auth.signOut();
+    developer.log('👋 User signed out');
   }
 
   /// ===============================
